@@ -427,6 +427,24 @@
     .compare-table td.yes { color:var(--rose-dk); font-weight:700; }
     .compare-table td.no  { color:#C0B4AE; }
     .compare-table tr:hover td { background:var(--ivory); }
+    .fit-check { margin-top:56px; background:#fff; border-radius:20px; border:1px solid var(--border); box-shadow:0 8px 40px rgba(44,36,32,.06); padding:40px 32px; }
+    .fit-check h3 { font-family:'Noto Serif JP',serif; font-weight:300; font-size:20px; text-align:center; color:var(--charcoal); margin-bottom:8px; }
+    .fit-check .fit-lead { text-align:center; font-size:13px; color:var(--gray); margin-bottom:24px; line-height:1.8; }
+    .fit-list { list-style:none; max-width:620px; margin:0 auto; }
+    .fit-list li + li { margin-top:10px; }
+    .fit-list label { display:flex; align-items:flex-start; gap:14px; padding:14px 18px; border:1px solid var(--border); border-radius:12px; font-size:14px; line-height:1.7; color:var(--charcoal); cursor:pointer; transition:background .2s, border-color .2s; }
+    .fit-list input { position:absolute; opacity:0; pointer-events:none; }
+    .fit-list .box { flex:0 0 22px; height:22px; margin-top:2px; border:2px solid var(--rose); border-radius:6px; display:flex; align-items:center; justify-content:center; color:#fff; font-size:14px; font-weight:700; transition:background .2s; }
+    .fit-list input:checked + label { background:var(--rose-lt); border-color:var(--rose); }
+    .fit-list input:checked + label .box { background:var(--rose); }
+    .fit-list input:checked + label .box::after { content:'✓'; }
+    .fit-list input:focus-visible + label { outline:2px solid var(--rose-dk); outline-offset:2px; }
+    .fit-result { max-width:620px; margin:24px auto 0; text-align:center; }
+    .fit-count { font-size:14px; color:var(--gray); }
+    .fit-count strong { font-family:'Noto Serif JP',serif; font-size:28px; color:var(--rose-dk); margin:0 4px; }
+    .fit-msg { margin-top:10px; font-size:14px; line-height:1.9; color:var(--charcoal); min-height:3.8em; }
+    .fit-result .btn-primary { margin-top:16px; }
+    @media (max-width:600px) { .fit-check { padding:32px 18px; } .fit-list label { font-size:13px; padding:12px 14px; } }
 
     /* ===== PROFILE ===== */
     #profile { background:linear-gradient(135deg,#1a0e12 0%,#2d1520 100%); padding:96px 24px; position:relative; overflow:hidden; }
@@ -981,9 +999,27 @@
             <tr><td>その場でのリラックス・気持ちよさ</td><td class="yes">○</td><td class="yes">○</td><td class="yes">◎</td></tr>
             <tr><td>1回あたりの料金の手頃さ</td><td class="no">△</td><td class="yes">◎</td><td class="yes">○</td></tr>
             <tr><td>仲間と一緒に楽しく続けられる</td><td class="no">△</td><td class="yes">◎</td><td class="no">✕</td></tr>
-            <tr><td>こんな方に<br />向いています</td><td style="font-size:12px;line-height:1.7;text-align:left;vertical-align:top">長く続く不調を、動ける体づくりで変えていきたい方</td><td style="font-size:12px;line-height:1.7;text-align:left;vertical-align:top">運動の習慣をつくりたい方、仲間と楽しみたい方</td><td style="font-size:12px;line-height:1.7;text-align:left;vertical-align:top">まず今のつらさを和らげたい方</td></tr>
           </tbody>
         </table>
+      </div>
+      <div class="fit-check">
+        <h3>LACTIVEのピラティスが合う方チェック</h3>
+        <p class="fit-lead">気軽に、当てはまるものをタップしてみてください。</p>
+        <ul class="fit-list">
+          <li><input type="checkbox" id="fit1" /><label for="fit1"><span class="box"></span>朝起きたとき、体がこわばって動き出すまでに時間がかかる</label></li>
+          <li><input type="checkbox" id="fit2" /><label for="fit2"><span class="box"></span>立ち上がるときや階段で、つい「よいしょ」と声が出る</label></li>
+          <li><input type="checkbox" id="fit3" /><label for="fit3"><span class="box"></span>マッサージや整体はその場は楽になるけれど、数日で元に戻ってしまう</label></li>
+          <li><input type="checkbox" id="fit4" /><label for="fit4"><span class="box"></span>痛みや不調と、もう3年以上つきあっている</label></li>
+          <li><input type="checkbox" id="fit5" /><label for="fit5"><span class="box"></span>運動したほうがいいのは分かっているけれど、何から始めればいいか分からない</label></li>
+          <li><input type="checkbox" id="fit6" /><label for="fit6"><span class="box"></span>グループのレッスンだと、周りについていけるか不安になる</label></li>
+          <li><input type="checkbox" id="fit7" /><label for="fit7"><span class="box"></span>自己流のストレッチや運動で、かえって痛めたことがある</label></li>
+          <li><input type="checkbox" id="fit8" /><label for="fit8"><span class="box"></span>10年後も、自分の足で行きたい場所へ出かけていたい</label></li>
+        </ul>
+        <div class="fit-result" aria-live="polite">
+          <p class="fit-count">当てはまった数<strong id="fitNum">0</strong>/ 8</p>
+          <p class="fit-msg" id="fitMsg">まずは1つ、当てはまるものを探してみてください。</p>
+          <a href="#cta" class="btn-primary" id="fitCta" style="display:none">初回体験 ¥1,980 を予約する</a>
+        </div>
       </div>
     </div>
   </div>
@@ -1205,6 +1241,20 @@
       if (!isOpen) item.classList.add('open');
     });
   });
+
+  const fitBoxes = document.querySelectorAll('.fit-list input');
+  const fitMsgs = [
+    'まずは1つ、当てはまるものを探してみてください。',
+    '小さなサインのうちに気づけたのは大切なことです。今のうちに動き方を整えておきませんか。',
+    '体が「そろそろ変えたい」と教えてくれています。<br>LACTIVEのピラティスが合う可能性が高いです。',
+    'LACTIVEのピラティスは、まさにあなたのような方のためのレッスンです。まずは初回体験で、体の変化を感じてみてください。'
+  ];
+  fitBoxes.forEach(b => b.addEventListener('change', () => {
+    const n = document.querySelectorAll('.fit-list input:checked').length;
+    document.getElementById('fitNum').textContent = n;
+    document.getElementById('fitMsg').innerHTML = fitMsgs[n === 0 ? 0 : n <= 2 ? 1 : n <= 4 ? 2 : 3];
+    document.getElementById('fitCta').style.display = n > 0 ? 'inline-flex' : 'none';
+  }));
 
   const nav = document.querySelector('nav');
   window.addEventListener('scroll', () => {
