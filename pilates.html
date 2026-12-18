@@ -183,18 +183,17 @@
       border-radius: 40px; padding: 6px 18px;
       background: rgba(242,217,227,.45);
     }
-    .hero-offer { display:inline-block; margin:0 auto 28px; padding:14px 28px; border-radius:14px; background:#fff; border:1px solid var(--border); opacity:0; animation:fadeUp .9s .75s forwards; }
-    .hero-offer-label { font-size:12px; letter-spacing:.08em; color:var(--gray); }
-    .hero-offer-price { display:flex; align-items:baseline; justify-content:center; gap:8px; color:var(--charcoal); }
-    .hero-offer-price s { font-size:13px; color:var(--gray); }
-    .hero-offer-price .arrow { font-size:13px; color:var(--rose); }
-    .hero-offer-price strong { font-family:'Noto Serif JP',serif; font-size:32px; font-weight:500; color:var(--rose-dk); letter-spacing:.02em; }
-    .hero-offer-price small { font-size:11px; color:var(--gray); }
+    .hero-tag { display:inline-block; font-family:'Noto Serif JP',serif; font-size:15px; letter-spacing:.12em; color:#fff; background:linear-gradient(135deg,var(--rose),var(--rose-dk)); padding:6px 20px; border-radius:40px; margin-bottom:20px; opacity:0; animation:fadeUp .9s .3s forwards; }
+    .hero-points { list-style:none; display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:0 0 32px; text-align:left; opacity:0; animation:fadeUp .9s .7s forwards; }
+    .hero-points li { display:flex; gap:10px; background:#fff; border:1px solid var(--border); border-radius:14px; padding:16px 14px; }
+    .hero-points .num { font-family:'Cormorant Garamond',serif; font-size:20px; color:var(--gold); line-height:1.2; }
+    .hero-points strong { display:block; font-size:13px; color:var(--rose-dk); margin-bottom:4px; }
+    .hero-points p { font-size:11.5px; line-height:1.7; color:var(--gray); }
     .hero-note { margin-top:14px; font-size:11px; letter-spacing:.06em; color:var(--gray); opacity:0; animation:fadeUp .9s .9s forwards; }
     @media (max-width:600px) {
-      .hero-offer { display:block; text-align:left; padding:12px 18px; background:rgba(255,255,255,.95); margin-bottom:20px; }
-      .hero-offer-price { justify-content:flex-start; }
-      .hero-offer-price strong { font-size:28px; }
+      .hero-tag { font-size:13px; padding:5px 16px; margin-bottom:14px; }
+      .hero-points { grid-template-columns:1fr; gap:8px; margin-bottom:24px; }
+      .hero-points li { background:rgba(255,255,255,.94); padding:12px 14px; }
       .hero-note { color:rgba(255,255,255,.85); text-shadow:0 1px 8px rgba(0,0,0,.7); text-align:left; }
     }
     /* 装飾ライン */
@@ -687,6 +686,7 @@
   <div class="hero-ring"></div>
   <div class="hero-inner">
     <p class="hero-eyebrow">Osteopathic Personal Pilates</p>
+    <p class="hero-tag">整体師が教えるピラティス</p>
 
     <h1 class="hero-title">
       ほぐしても戻る体を、<br />
@@ -694,25 +694,19 @@
     </h1>
 
     <p class="hero-sub">
-      何年も続く痛みや不調は、体の「動かし方」から変えていく。<br />
-      整体師が原因を確かめて組み立てる、マンツーマンのピラティスです。
+      一般的なピラティスとのちがいは、<br />
+      体を診る整体師が、あなたの痛みの原因から運動を組み立てること。
     </p>
 
-    <div class="hero-badges">
-      <span class="badge">整体師が担当</span>
-      <span class="badge">完全マンツーマン</span>
-      <span class="badge">3年以上の不調にも</span>
-      <span class="badge">体が硬い方も歓迎</span>
-    </div>
-
-    <div class="hero-offer">
-      <p class="hero-offer-label">マットピラティス 初回体験（45分）</p>
-      <p class="hero-offer-price"><s>通常 ¥7,700</s><span class="arrow">→</span><strong>¥1,980</strong><small>税込</small></p>
-    </div>
+    <ul class="hero-points">
+      <li><span class="num">01</span><div><strong>体を診てから始める</strong><p>痛みや動きにくさの原因を、整体師が確かめてから運動を決めます。</p></div></li>
+      <li><span class="num">02</span><div><strong>整体と運動を1か所で</strong><p>動かしにくい所は、整体で整えてからピラティスへ。</p></div></li>
+      <li><span class="num">03</span><div><strong>自分で動ける体へ</strong><p>その場しのぎではなく、体の動かし方そのものを身につけます。</p></div></li>
+    </ul>
 
     <div class="hero-btn-wrap">
       <a href="#cta" class="btn-primary">
-        初回体験を予約する →
+        体験・カウンセリング予約 →
       </a>
       <a href="#check" class="btn-outline">
         30秒でわかる タイプ診断
