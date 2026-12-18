@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LACTIVE Pilates | 整体師による完全パーソナルピラティス</title>
+  <title>Lactive Pilates | 整体師による完全パーソナルピラティス</title>
   <meta name="description" content="慢性疼痛・姿勢改善・美容目的に特化した整体師による完全パーソナルピラティス。マットピラティス・整体×ピラティスのメニューで、あなただけのボディケアを。" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -182,6 +182,20 @@
       color: var(--rose-dk); border: 1px solid rgba(181,96,122,.4);
       border-radius: 40px; padding: 6px 18px;
       background: rgba(242,217,227,.45);
+    }
+    .hero-offer { display:inline-block; margin:0 auto 28px; padding:14px 28px; border-radius:14px; background:#fff; border:1px solid var(--border); opacity:0; animation:fadeUp .9s .75s forwards; }
+    .hero-offer-label { font-size:12px; letter-spacing:.08em; color:var(--gray); }
+    .hero-offer-price { display:flex; align-items:baseline; justify-content:center; gap:8px; color:var(--charcoal); }
+    .hero-offer-price s { font-size:13px; color:var(--gray); }
+    .hero-offer-price .arrow { font-size:13px; color:var(--rose); }
+    .hero-offer-price strong { font-family:'Noto Serif JP',serif; font-size:32px; font-weight:500; color:var(--rose-dk); letter-spacing:.02em; }
+    .hero-offer-price small { font-size:11px; color:var(--gray); }
+    .hero-note { margin-top:14px; font-size:11px; letter-spacing:.06em; color:var(--gray); opacity:0; animation:fadeUp .9s .9s forwards; }
+    @media (max-width:600px) {
+      .hero-offer { display:block; text-align:left; padding:12px 18px; background:rgba(255,255,255,.95); margin-bottom:20px; }
+      .hero-offer-price { justify-content:flex-start; }
+      .hero-offer-price strong { font-size:28px; }
+      .hero-note { color:rgba(255,255,255,.85); text-shadow:0 1px 8px rgba(0,0,0,.7); text-align:left; }
     }
     /* 装飾ライン */
     .hero-rule {
@@ -646,7 +660,7 @@
 
 <!-- NAV -->
 <nav>
-  <div class="nav-logo">L<span>A</span>CTIVE <span style="font-size:14px;letter-spacing:.15em;color:var(--gray)">PILATES</span></div>
+  <div class="nav-logo">L<span>a</span>ctive <span style="font-size:14px;letter-spacing:.15em;color:var(--gray)">PILATES</span></div>
   <a href="#cta" class="nav-cta">カウンセリング予約</a>
 </nav>
 
@@ -675,38 +689,36 @@
     <p class="hero-eyebrow">Osteopathic Personal Pilates</p>
 
     <h1 class="hero-title">
-      あなたの痛みと姿勢を、<br />
-      <em>根本から変える</em>ピラティス
+      ほぐしても戻る体を、<br />
+      <em>一生うごける体</em>へ。
     </h1>
 
     <p class="hero-sub">
-      整体師だからわかる、身体の構造。<br />
-      完全パーソナルだから届く、あなただけのケア。
+      何年も続く痛みや不調は、体の「動かし方」から変えていく。<br />
+      整体師が原因を確かめて組み立てる、マンツーマンのピラティスです。
     </p>
 
-    <!-- 装飾ライン -->
-    <div class="hero-rule">
-      <span class="hero-rule-line"></span>
-      <span class="hero-rule-diamond"></span>
-      <span class="hero-rule-line"></span>
+    <div class="hero-badges">
+      <span class="badge">整体師が担当</span>
+      <span class="badge">完全マンツーマン</span>
+      <span class="badge">3年以上の不調にも</span>
+      <span class="badge">体が硬い方も歓迎</span>
     </div>
 
-    <div class="hero-badges">
-      <span class="badge">慢性疼痛</span>
-      <span class="badge">姿勢改善</span>
-      <span class="badge">美容・ボディライン</span>
-      <span class="badge">完全マンツーマン</span>
-      <span class="badge">整体師指導</span>
+    <div class="hero-offer">
+      <p class="hero-offer-label">マットピラティス 初回体験（45分）</p>
+      <p class="hero-offer-price"><s>通常 ¥7,700</s><span class="arrow">→</span><strong>¥1,980</strong><small>税込</small></p>
     </div>
 
     <div class="hero-btn-wrap">
       <a href="#cta" class="btn-primary">
-        体験・カウンセリング予約 →
+        初回体験を予約する →
       </a>
-      <a href="#menu" class="btn-outline">
-        メニューを見る
+      <a href="#check" class="btn-outline">
+        30秒でわかる タイプ診断
       </a>
     </div>
+    <p class="hero-note">オンラインで24時間予約OK ・ 入会の強制はありません</p>
   </div>
   <div class="scroll-hint">
     <span>Scroll</span>
@@ -813,7 +825,7 @@
 <section id="reason">
   <div class="container">
     <div class="text-center reveal">
-      <p class="section-label" style="color:var(--gold)">Why LACTIVE?</p>
+      <p class="section-label" style="color:var(--gold)">Why <span style="text-transform:none">Lactive</span>?</p>
       <h2 class="reason-title">整体師が行うピラティスが<br /><span style="color:var(--gold)">選ばれる理由</span></h2>
       <p class="reason-sub">一般的なピラティスインストラクターとは、根本的に異なるアプローチです。</p>
     </div>
@@ -899,7 +911,7 @@
         <div class="menu-card-body">
           <h3>整体 × ピラティス</h3>
           <p class="menu-sub">Osteopathic Pilates</p>
-          <p>マットピラティスと整体を組み合わせた施術×ボディメイクを実現。動かしにくい箇所や痛みがある部位は、まず整体で骨格・筋膜を調整してからピラティスへ移行します。「治す」と「鍛える」を同時に実現する、LACTIVEだけのオリジナルプログラムです。</p>
+          <p>マットピラティスと整体を組み合わせた施術×ボディメイクを実現。動かしにくい箇所や痛みがある部位は、まず整体で骨格・筋膜を調整してからピラティスへ移行します。「治す」と「鍛える」を同時に実現する、Lactiveだけのオリジナルプログラムです。</p>
           <div class="menu-features">
             <span class="menu-feature">骨格矯正</span>
             <span class="menu-feature">筋膜リリース</span>
@@ -1039,7 +1051,7 @@
           <thead>
             <tr>
               <th></th>
-              <th class="our">LACTIVE<br /><small style="font-size:10px;font-weight:300">整体師ピラティス</small></th>
+              <th class="our">Lactive<br /><small style="font-size:10px;font-weight:300">整体師ピラティス</small></th>
               <th class="other">一般的な<br /><small style="font-size:10px">ピラティス</small></th>
               <th class="other">整体・<br /><small style="font-size:10px">マッサージ</small></th>
             </tr>
@@ -1250,9 +1262,9 @@
 
 <!-- FOOTER -->
 <footer>
-  <p class="footer-logo">L<span>A</span>CTIVE <span style="font-size:14px;color:rgba(255,255,255,.4);letter-spacing:.15em">PILATES</span></p>
+  <p class="footer-logo">L<span>a</span>ctive <span style="font-size:14px;color:rgba(255,255,255,.4);letter-spacing:.15em">PILATES</span></p>
   <p style="margin-bottom:8px">整体師による完全パーソナルピラティス</p>
-  <p>&copy; 2026 LACTIVE Pilates. All rights reserved.</p>
+  <p>&copy; 2026 Lactive Pilates. All rights reserved.</p>
 </footer>
 
 <script>
