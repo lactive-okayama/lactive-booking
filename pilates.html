@@ -444,7 +444,12 @@
     .fit-count strong { font-family:'Noto Serif JP',serif; font-size:28px; color:var(--rose-dk); margin:0 4px; }
     .fit-msg { margin-top:10px; font-size:14px; line-height:1.9; color:var(--charcoal); min-height:3.8em; }
     .fit-result .btn-primary { margin-top:16px; }
-    @media (max-width:600px) { .fit-check { padding:32px 18px; } .fit-list label { font-size:13px; padding:12px 14px; } }
+    .fit-type { margin-top:16px; padding:24px 20px; border-radius:16px; background:var(--ivory); }
+    .fit-type-label { font-size:12px; letter-spacing:.1em; color:var(--gray); }
+    .fit-type-name { font-family:'Noto Serif JP',serif; font-size:22px; color:var(--rose-dk); margin:4px 0 8px; }
+    .fit-type-text { font-size:13px; line-height:1.9; color:var(--charcoal); text-align:left; }
+    .fit-type-note { margin-top:14px; font-size:11px; line-height:1.8; color:var(--gray); text-align:left; }
+    @media (max-width:600px) { .fit-type-name { font-size:19px; } .fit-check { padding:32px 18px; } .fit-list label { font-size:13px; padding:12px 14px; } }
 
     /* ===== PROFILE ===== */
     #profile { background:linear-gradient(135deg,#1a0e12 0%,#2d1520 100%); padding:96px 24px; position:relative; overflow:hidden; }
@@ -1003,22 +1008,36 @@
         </table>
       </div>
       <div class="fit-check">
-        <h3>LACTIVEのピラティスが合う方チェック</h3>
-        <p class="fit-lead">気軽に、当てはまるものをタップしてみてください。</p>
+        <h3>あなたに合うのはどっち？<br />ピラティスタイプ診断</h3>
+        <p class="fit-lead">当てはまるものをタップしてください。<br />あなたに合うメニューが分かります。</p>
         <ul class="fit-list">
-          <li><input type="checkbox" id="fit1" /><label for="fit1"><span class="box"></span>朝起きたとき、体がこわばって動き出すまでに時間がかかる</label></li>
-          <li><input type="checkbox" id="fit2" /><label for="fit2"><span class="box"></span>立ち上がるときや階段で、つい「よいしょ」と声が出る</label></li>
-          <li><input type="checkbox" id="fit3" /><label for="fit3"><span class="box"></span>マッサージや整体はその場は楽になるけれど、数日で元に戻ってしまう</label></li>
-          <li><input type="checkbox" id="fit4" /><label for="fit4"><span class="box"></span>痛みや不調と、もう3年以上つきあっている</label></li>
-          <li><input type="checkbox" id="fit5" /><label for="fit5"><span class="box"></span>運動したほうがいいのは分かっているけれど、何から始めればいいか分からない</label></li>
-          <li><input type="checkbox" id="fit6" /><label for="fit6"><span class="box"></span>グループのレッスンだと、周りについていけるか不安になる</label></li>
-          <li><input type="checkbox" id="fit7" /><label for="fit7"><span class="box"></span>自己流のストレッチや運動で、かえって痛めたことがある</label></li>
-          <li><input type="checkbox" id="fit8" /><label for="fit8"><span class="box"></span>10年後も、自分の足で行きたい場所へ出かけていたい</label></li>
+          <li><input type="checkbox" id="fit1" data-type="m" /><label for="fit1"><span class="box"></span>朝起きたとき、体がこわばって動き出すまでに時間がかかる</label></li>
+          <li><input type="checkbox" id="fit2" data-type="m" /><label for="fit2"><span class="box"></span>立ち上がるときや階段で、つい「よいしょ」と声が出る</label></li>
+          <li><input type="checkbox" id="fit3" data-type="s" /><label for="fit3"><span class="box"></span>腰・首・ひざなど、今も痛みやしびれが気になる場所がある</label></li>
+          <li><input type="checkbox" id="fit4" data-type="m" /><label for="fit4"><span class="box"></span>猫背や姿勢のくずれが気になってきた</label></li>
+          <li><input type="checkbox" id="fit5" data-type="s" /><label for="fit5"><span class="box"></span>マッサージや整体はその場は楽になるけれど、数日で元に戻ってしまう</label></li>
+          <li><input type="checkbox" id="fit6" data-type="m" /><label for="fit6"><span class="box"></span>運動したほうがいいのは分かっているけれど、何から始めればいいか分からない</label></li>
+          <li><input type="checkbox" id="fit7" data-type="s" /><label for="fit7"><span class="box"></span>痛みや不調と、もう3年以上つきあっている</label></li>
+          <li><input type="checkbox" id="fit8" data-type="s" /><label for="fit8"><span class="box"></span>自己流のストレッチや運動で、かえって痛めたことがある</label></li>
+          <li><input type="checkbox" id="fit9" data-type="s" /><label for="fit9"><span class="box"></span>痛みが怖くて、避けている動きがある</label></li>
+          <li><input type="checkbox" id="fit10" data-type="m" /><label for="fit10"><span class="box"></span>10年後も、自分の足で行きたい場所へ出かけていたい</label></li>
         </ul>
         <div class="fit-result" aria-live="polite">
-          <p class="fit-count">当てはまった数<strong id="fitNum">0</strong>/ 8</p>
+          <p class="fit-count">当てはまった数<strong id="fitNum">0</strong>/ 10</p>
           <p class="fit-msg" id="fitMsg">まずは1つ、当てはまるものを探してみてください。</p>
-          <a href="#cta" class="btn-primary" id="fitCta" style="display:none">初回体験 ¥1,980 を予約する</a>
+          <div class="fit-type" id="fitTypeMat" hidden>
+            <p class="fit-type-label">あなたにおすすめ</p>
+            <p class="fit-type-name">マットピラティスのみでOK</p>
+            <p class="fit-type-text" id="fitMatText"></p>
+            <a href="#cta" class="btn-primary">初回体験 ¥1,980 を予約する</a>
+          </div>
+          <div class="fit-type" id="fitTypeSeitai" hidden>
+            <p class="fit-type-label">あなたにおすすめ</p>
+            <p class="fit-type-name">整体 × ピラティス</p>
+            <p class="fit-type-text">痛みや不調のサインが多めです。まず整体で体を動かしやすい状態に整えてからピラティスを行うと、無理なく変化を感じやすくなります。</p>
+            <a href="#menu" class="btn-primary">メニューを見る</a>
+            <p class="fit-type-note">※初回体験（¥1,980）はマットピラティスのみの内容です。整体×ピラティスをご希望の方は、ご予約時やカウンセリングでお気軽にご相談ください。</p>
+          </div>
         </div>
       </div>
     </div>
@@ -1243,19 +1262,19 @@
   });
 
   const fitBoxes = document.querySelectorAll('.fit-list input');
-  const fitMsgs = [
-    'まずは1つ、当てはまるものを探してみてください。',
-    '小さなサインのうちに気づけたのは大切なことです。今のうちに動き方を整えておきませんか。',
-    '体が「そろそろ変えたい」と教えてくれています。<br>LACTIVEのピラティスが合う可能性が高いです。',
-    'LACTIVEのピラティスは、まさにあなたのような方のためのレッスンです。まずは初回体験で、体の変化を感じてみてください。'
-  ];
   fitBoxes.forEach(b => b.addEventListener('change', () => {
-    const n = document.querySelectorAll('.fit-list input:checked').length;
+    const checked = document.querySelectorAll('.fit-list input:checked');
+    const n = checked.length;
+    const s = [...checked].filter(c => c.dataset.type === 's').length;
+    const isSeitai = s >= 2;
     document.getElementById('fitNum').textContent = n;
-    document.getElementById('fitMsg').innerHTML = fitMsgs[n === 0 ? 0 : n <= 2 ? 1 : n <= 4 ? 2 : 3];
-    document.getElementById('fitCta').style.display = n > 0 ? 'inline-flex' : 'none';
+    document.getElementById('fitMsg').style.display = n === 0 ? '' : 'none';
+    document.getElementById('fitTypeMat').hidden = n === 0 || isSeitai;
+    document.getElementById('fitTypeSeitai').hidden = !isSeitai;
+    document.getElementById('fitMatText').textContent = s === 1
+      ? '今の体なら、マットピラティスで動ける体づくりを始められます。気になる痛みがある場所は、体験のときにお伝えください。'
+      : '今の体なら、マットピラティスで十分に変化を感じられます。正しい体の使い方を身につけて、動きやすい体をつくっていきましょう。';
   }));
-
   const nav = document.querySelector('nav');
   window.addEventListener('scroll', () => {
     nav.style.padding = window.scrollY > 60 ? '12px 40px' : '18px 40px';
