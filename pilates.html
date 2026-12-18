@@ -427,7 +427,9 @@
     .compare-table td.yes { color:var(--rose-dk); font-weight:700; }
     .compare-table td.no  { color:#C0B4AE; }
     .compare-table tr:hover td { background:var(--ivory); }
-    .fit-check { margin-top:56px; background:#fff; border-radius:20px; border:1px solid var(--border); box-shadow:0 8px 40px rgba(44,36,32,.06); padding:40px 32px; }
+    #check { background:var(--cream); }
+    .fit-more { display:inline-block; margin-top:20px; font-size:13px; color:var(--rose-dk); border-bottom:1px solid var(--border); }
+    .fit-check { margin-top:32px; background:#fff; border-radius:20px; border:1px solid var(--border); box-shadow:0 8px 40px rgba(44,36,32,.06); padding:40px 32px; }
     .fit-check h3 { font-family:'Noto Serif JP',serif; font-weight:300; font-size:20px; text-align:center; color:var(--charcoal); margin-bottom:8px; }
     .fit-check .fit-lead { text-align:center; font-size:13px; color:var(--gray); margin-bottom:24px; line-height:1.8; }
     .fit-list { list-style:none; max-width:620px; margin:0 auto; }
@@ -761,6 +763,52 @@
   </div>
 </section>
 
+<!-- CHECK -->
+<section id="check" class="section">
+  <div class="container">
+    <div class="text-center reveal">
+      <p class="section-label">Self Check</p>
+      <h2 class="section-title">あなたに合うのはどっち？<br />ピラティスタイプ診断</h2>
+      <p class="section-desc" style="margin-bottom:0">30秒でできます。<br />今の体に当てはまるものをタップすると、<br />あなたに合うメニューが分かります。</p>
+    </div>
+    <div class="reveal">
+      <div class="fit-check">
+        
+        <ul class="fit-list">
+          <li><input type="checkbox" id="fit1" data-type="m" /><label for="fit1"><span class="box"></span>朝起きたとき、体がこわばって動き出すまでに時間がかかる</label></li>
+          <li><input type="checkbox" id="fit2" data-type="m" /><label for="fit2"><span class="box"></span>立ち上がるときや階段で、つい「よいしょ」と声が出る</label></li>
+          <li><input type="checkbox" id="fit3" data-type="s" /><label for="fit3"><span class="box"></span>腰・首・ひざなど、今も痛みやしびれが気になる場所がある</label></li>
+          <li><input type="checkbox" id="fit4" data-type="m" /><label for="fit4"><span class="box"></span>猫背や姿勢のくずれが気になってきた</label></li>
+          <li><input type="checkbox" id="fit5" data-type="s" /><label for="fit5"><span class="box"></span>マッサージや整体はその場は楽になるけれど、数日で元に戻ってしまう</label></li>
+          <li><input type="checkbox" id="fit6" data-type="m" /><label for="fit6"><span class="box"></span>運動したほうがいいのは分かっているけれど、何から始めればいいか分からない</label></li>
+          <li><input type="checkbox" id="fit7" data-type="s" /><label for="fit7"><span class="box"></span>痛みや不調と、もう3年以上つきあっている</label></li>
+          <li><input type="checkbox" id="fit8" data-type="s" /><label for="fit8"><span class="box"></span>自己流のストレッチや運動で、かえって痛めたことがある</label></li>
+          <li><input type="checkbox" id="fit9" data-type="s" /><label for="fit9"><span class="box"></span>痛みが怖くて、避けている動きがある</label></li>
+          <li><input type="checkbox" id="fit10" data-type="m" /><label for="fit10"><span class="box"></span>10年後も、自分の足で行きたい場所へ出かけていたい</label></li>
+        </ul>
+        <div class="fit-result" aria-live="polite">
+          <p class="fit-count">当てはまった数<strong id="fitNum">0</strong>/ 10</p>
+          <p class="fit-msg" id="fitMsg">まずは1つ、当てはまるものを探してみてください。</p>
+          <div class="fit-type" id="fitTypeMat" hidden>
+            <p class="fit-type-label">あなたにおすすめ</p>
+            <p class="fit-type-name">マットピラティスのみでOK</p>
+            <p class="fit-type-text" id="fitMatText"></p>
+            <a href="#cta" class="btn-primary">初回体験 ¥1,980 を予約する</a>
+          </div>
+          <div class="fit-type" id="fitTypeSeitai" hidden>
+            <p class="fit-type-label">あなたにおすすめ</p>
+            <p class="fit-type-name">整体 × ピラティス</p>
+            <p class="fit-type-text">痛みや不調のサインが多めです。まず整体で体を動かしやすい状態に整えてからピラティスを行うと、無理なく変化を感じやすくなります。</p>
+            <a href="#menu" class="btn-primary">メニューを見る</a>
+            <p class="fit-type-note">※初回体験（¥1,980）はマットピラティスのみの内容です。整体×ピラティスをご希望の方は、ご予約時やカウンセリングでお気軽にご相談ください。</p>
+          </div>
+          <a href="#reason" class="fit-more">なぜ整体師のピラティスで変われるの？ ↓</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- REASON -->
 <section id="reason">
   <div class="container">
@@ -1006,39 +1054,6 @@
             <tr><td>仲間と一緒に楽しく続けられる</td><td class="no">△</td><td class="yes">◎</td><td class="no">✕</td></tr>
           </tbody>
         </table>
-      </div>
-      <div class="fit-check">
-        <h3>あなたに合うのはどっち？<br />ピラティスタイプ診断</h3>
-        <p class="fit-lead">当てはまるものをタップしてください。<br />あなたに合うメニューが分かります。</p>
-        <ul class="fit-list">
-          <li><input type="checkbox" id="fit1" data-type="m" /><label for="fit1"><span class="box"></span>朝起きたとき、体がこわばって動き出すまでに時間がかかる</label></li>
-          <li><input type="checkbox" id="fit2" data-type="m" /><label for="fit2"><span class="box"></span>立ち上がるときや階段で、つい「よいしょ」と声が出る</label></li>
-          <li><input type="checkbox" id="fit3" data-type="s" /><label for="fit3"><span class="box"></span>腰・首・ひざなど、今も痛みやしびれが気になる場所がある</label></li>
-          <li><input type="checkbox" id="fit4" data-type="m" /><label for="fit4"><span class="box"></span>猫背や姿勢のくずれが気になってきた</label></li>
-          <li><input type="checkbox" id="fit5" data-type="s" /><label for="fit5"><span class="box"></span>マッサージや整体はその場は楽になるけれど、数日で元に戻ってしまう</label></li>
-          <li><input type="checkbox" id="fit6" data-type="m" /><label for="fit6"><span class="box"></span>運動したほうがいいのは分かっているけれど、何から始めればいいか分からない</label></li>
-          <li><input type="checkbox" id="fit7" data-type="s" /><label for="fit7"><span class="box"></span>痛みや不調と、もう3年以上つきあっている</label></li>
-          <li><input type="checkbox" id="fit8" data-type="s" /><label for="fit8"><span class="box"></span>自己流のストレッチや運動で、かえって痛めたことがある</label></li>
-          <li><input type="checkbox" id="fit9" data-type="s" /><label for="fit9"><span class="box"></span>痛みが怖くて、避けている動きがある</label></li>
-          <li><input type="checkbox" id="fit10" data-type="m" /><label for="fit10"><span class="box"></span>10年後も、自分の足で行きたい場所へ出かけていたい</label></li>
-        </ul>
-        <div class="fit-result" aria-live="polite">
-          <p class="fit-count">当てはまった数<strong id="fitNum">0</strong>/ 10</p>
-          <p class="fit-msg" id="fitMsg">まずは1つ、当てはまるものを探してみてください。</p>
-          <div class="fit-type" id="fitTypeMat" hidden>
-            <p class="fit-type-label">あなたにおすすめ</p>
-            <p class="fit-type-name">マットピラティスのみでOK</p>
-            <p class="fit-type-text" id="fitMatText"></p>
-            <a href="#cta" class="btn-primary">初回体験 ¥1,980 を予約する</a>
-          </div>
-          <div class="fit-type" id="fitTypeSeitai" hidden>
-            <p class="fit-type-label">あなたにおすすめ</p>
-            <p class="fit-type-name">整体 × ピラティス</p>
-            <p class="fit-type-text">痛みや不調のサインが多めです。まず整体で体を動かしやすい状態に整えてからピラティスを行うと、無理なく変化を感じやすくなります。</p>
-            <a href="#menu" class="btn-primary">メニューを見る</a>
-            <p class="fit-type-note">※初回体験（¥1,980）はマットピラティスのみの内容です。整体×ピラティスをご希望の方は、ご予約時やカウンセリングでお気軽にご相談ください。</p>
-          </div>
-        </div>
       </div>
     </div>
   </div>
