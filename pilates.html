@@ -653,6 +653,49 @@
       .effect-grid { grid-template-columns: 1fr; }
       .bodychange-stats { grid-template-columns: 1fr; }
     }
+    /* ===== 導線（途中CTA・LINE・追従バー） ===== */
+    #midcta { background:var(--ivory); padding:64px 24px; text-align:center; }
+    .midcta-lead { font-family:'Noto Serif JP',serif; font-size:clamp(19px,3vw,26px); color:var(--charcoal); margin-bottom:10px; }
+    .midcta-sub { font-size:13px; color:var(--gray); line-height:1.9; margin-bottom:24px; }
+    .midcta-btns, .cta-btns { display:flex; flex-wrap:wrap; justify-content:center; gap:12px; }
+    .btn-line { display:inline-flex; align-items:center; justify-content:center; gap:8px; background:#06C755; color:#fff; font-size:14px; font-weight:500; letter-spacing:.08em; padding:16px 36px; border-radius:50px; box-shadow:0 8px 24px rgba(6,199,85,.3); transition:transform .25s; }
+    .btn-line:hover { transform:translateY(-2px); }
+    .btn-line-lg { font-size:15px; font-weight:700; padding:18px 44px; }
+    .cta-line-note { margin-top:18px !important; margin-bottom:0 !important; font-size:12px !important; }
+    .sticky-bar { display:none; }
+    @media(max-width:600px){
+      .midcta-btns, .cta-btns { flex-direction:column; align-items:stretch; }
+      .btn-white, .btn-line-lg { justify-content:center; padding:16px 24px; }
+      .sticky-bar { display:flex; position:fixed; left:0; right:0; bottom:0; z-index:90; gap:8px; padding:10px 12px calc(10px + env(safe-area-inset-bottom)); background:rgba(250,248,245,.96); border-top:1px solid var(--border); box-shadow:0 -4px 20px rgba(44,36,32,.08); transform:translateY(110%); transition:transform .3s; }
+      .sticky-bar.show { transform:none; }
+      .sticky-bar a { flex:1; text-align:center; font-size:13px; font-weight:700; letter-spacing:.05em; padding:12px 8px; border-radius:40px; }
+      .sticky-main { background:linear-gradient(135deg,var(--rose),var(--rose-dk)); color:#fff; }
+      .sticky-line { background:#06C755; color:#fff; flex:0 0 38% !important; }
+      footer { padding-bottom:90px !important; }
+      /* 期待できる変化・変化の数字をコンパクトに */
+      .effect-grid { grid-template-columns:repeat(2,1fr) !important; gap:8px; margin-bottom:0; }
+      .effect-item { padding:10px 10px; border-radius:12px; display:grid; grid-template-columns:22px 1fr; column-gap:6px; text-align:left; align-items:center; }
+      .effect-emoji { font-size:18px; margin-bottom:0; }
+      .effect-item h4 { font-size:12.5px; margin-bottom:0; }
+      .effect-item p { grid-column:1 / -1; margin-top:4px; }
+      .effect-item p { font-size:11px; line-height:1.6; }
+      #effect { padding:56px 16px; }
+      #effect .section-desc { margin-bottom:24px; }
+      .bodychange-stats { grid-template-columns:repeat(3,1fr) !important; gap:6px !important; }
+      .bc-stat { padding:14px 6px !important; }
+      .bc-stat-num { font-size:24px !important; }
+      .bc-stat-num span { font-size:12px; }
+      .bc-stat h4 { font-size:11px; }
+      .bc-stat p { display:none; }
+      .bodychange-grid { grid-template-columns:1fr 1fr !important; gap:8px !important; }
+      .bc-panel { height:180px !important; }
+      .bc-label { padding:12px !important; }
+      .bc-label-tag { display:none !important; }
+      .bc-label h4 { font-size:13px !important; }
+      .bc-label p { display:none; }
+      .bodychange-sub { margin-bottom:24px !important; font-size:12.5px; }
+      #bodychange { padding-top:56px !important; padding-bottom:56px !important; }
+    }
   </style>
 </head>
 <body>
@@ -685,28 +728,28 @@
   </div>
   <div class="hero-ring"></div>
   <div class="hero-inner">
-    <p class="hero-eyebrow">Osteopathic Personal Pilates</p>
-    <p class="hero-tag">整体師が教えるピラティス</p>
+    <p class="hero-eyebrow">Personal Mat Pilates</p>
+    <p class="hero-tag">マンツーマンのマットピラティス</p>
 
     <h1 class="hero-title">
-      ほぐしても戻る体を、<br />
+      いくつになっても、<br />
       <em>一生うごける体</em>へ。
     </h1>
 
     <p class="hero-sub">
-      一般的なピラティスとのちがいは、<br />
-      体を診る整体師が、あなたの痛みの原因から運動を組み立てること。
+      呼吸と体の動かし方を、一から丁寧に。<br />
+      担当は整体師。必要な方は、整体もあわせて受けられます。
     </p>
 
     <ul class="hero-points">
-      <li><span class="num">01</span><div><strong>体を診てから始める</strong><p>痛みや動きにくさの原因を、整体師が確かめてから運動を決めます。</p></div></li>
-      <li><span class="num">02</span><div><strong>整体と運動を1か所で</strong><p>動かしにくい所は、整体で整えてからピラティスへ。</p></div></li>
-      <li><span class="num">03</span><div><strong>自分で動ける体へ</strong><p>その場しのぎではなく、体の動かし方そのものを身につけます。</p></div></li>
+      <li><span class="num">01</span><div><strong>完全マンツーマン</strong><p>あなたの体と目的に合わせて、一つひとつの動きを丁寧に。</p></div></li>
+      <li><span class="num">02</span><div><strong>動かし方から変える</strong><p>体の使い方を覚え直し、自分で動ける体をつくります。</p></div></li>
+      <li><span class="num">03</span><div><strong>担当は整体師</strong><p>体を診るプロだから安心。必要な方は整体も一緒に。</p></div></li>
     </ul>
 
     <div class="hero-btn-wrap">
       <a href="#cta" class="btn-primary">
-        体験・カウンセリング予約 →
+        カウンセリング予約 →
       </a>
       <a href="#check" class="btn-outline">
         30秒でわかる タイプ診断
@@ -732,8 +775,8 @@
     </div>
     <p class="pain-lead text-center reveal">
       「病院に行っても改善しない」「運動したいけど何が合うかわからない」<br />
-      <strong>整体×ピラティスのアプローチ</strong>で、<br />
-      あなたの身体の本当の原因に向き合います。
+      <strong>マンツーマンのピラティス</strong>で、<br />
+      体の動かし方から見直していきます。
     </p>
     <div class="pain-cards">
       <div class="pain-card reveal">
@@ -848,91 +891,6 @@
   </div>
 </section>
 
-<!-- MENU -->
-<section id="menu" class="section">
-  <div class="container">
-    <div class="text-center reveal">
-      <p class="section-label">Our Menu</p>
-      <h2 class="section-title">2つのプログラム</h2>
-      <p class="section-desc">あなたの目的・体調に合わせて最適なプランをご提案します。<br />組み合わせてのご利用も可能です。</p>
-    </div>
-    <div class="menu-cards">
-
-      <!-- マットピラティス -->
-      <div class="menu-card reveal">
-        <div class="menu-card-img menu-card-img-mat">
-          <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?fit=crop&w=700&h=440&q=80"
-               alt="マットピラティス"
-               onerror="this.parentElement.innerHTML='<div class=\'menu-card-img-fallback\'>🧘‍♀️</div>'" />
-          <div class="menu-img-overlay"></div>
-          <span class="menu-badge">初心者歓迎</span>
-        </div>
-        <div class="menu-card-body">
-          <h3>マットピラティス</h3>
-          <p class="menu-sub">Mat Pilates</p>
-          <p>道具を使わず、自分の体重で行う基本プログラム。インナーマッスルを目覚めさせ、姿勢改善・体幹強化の土台を作ります。ピラティス初心者の方にも最適。</p>
-          <div class="menu-features">
-            <span class="menu-feature">体幹強化</span>
-            <span class="menu-feature">姿勢改善</span>
-            <span class="menu-feature">初心者OK</span>
-          </div>
-          <p class="menu-time">⏱ 45分 / 1セッション</p>
-          <p class="menu-freq">月2回〜受講可能</p>
-          <div class="menu-price-block">
-            <div class="menu-price-row">
-              <span class="label">税別</span>
-              <span class="amount">¥7,000</span>
-              <span class="unit">/ 回</span>
-            </div>
-            <div class="menu-price-row">
-              <span class="label">税込</span>
-              <span class="amount-tax">¥7,700</span>
-              <span class="unit">/ 回</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 整体×ピラティス（真ん中・一番オススメ） -->
-      <div class="menu-card reveal">
-        <div class="menu-card-img menu-card-img-seitai">
-          <img src="https://images.unsplash.com/photo-1519824145371-296894a0daa9?fit=crop&w=700&h=440&q=80"
-               alt="整体×ピラティス"
-               onerror="this.parentElement.innerHTML='<div class=\'menu-card-img-fallback\'>💆‍♀️</div>'" />
-          <div class="menu-img-overlay"></div>
-          <span class="menu-badge">一番オススメ</span>
-        </div>
-        <div class="menu-card-body">
-          <h3>整体 × ピラティス</h3>
-          <p class="menu-sub">Osteopathic Pilates</p>
-          <p>マットピラティスと整体を組み合わせた施術×ボディメイクを実現。動かしにくい箇所や痛みがある部位は、まず整体で骨格・筋膜を調整してからピラティスへ移行します。「治す」と「鍛える」を同時に実現する、Lactiveだけのオリジナルプログラムです。</p>
-          <div class="menu-features">
-            <span class="menu-feature">骨格矯正</span>
-            <span class="menu-feature">筋膜リリース</span>
-            <span class="menu-feature">動作改善</span>
-            <span class="menu-feature">最大効果</span>
-          </div>
-          <p class="menu-time">⏱ 45分 / 1セッション</p>
-          <p class="menu-freq">月2回〜受講可能</p>
-          <div class="menu-price-block">
-            <div class="menu-price-row">
-              <span class="label">税別</span>
-              <span class="amount">¥14,000</span>
-              <span class="unit">/ 回</span>
-            </div>
-            <div class="menu-price-row">
-              <span class="label">税込</span>
-              <span class="amount-tax">¥15,400</span>
-              <span class="unit">/ 回</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
 <!-- BODY CHANGE VISUAL -->
 <section id="bodychange">
   <div class="container">
@@ -1037,65 +995,6 @@
         <p>体が変わると立ち居振る舞いが変わり、自己肯定感が上がる</p>
       </div>
     </div>
-    <div class="reveal" style="margin-top:64px">
-      <h3 style="font-family:'Noto Serif JP',serif;font-weight:300;font-size:20px;text-align:center;margin-bottom:12px;color:var(--charcoal)">他のサービスと何が違うの？</h3>
-      <p style="text-align:center;font-size:13px;color:var(--gray);margin-bottom:28px;line-height:1.8">どれが良い・悪いではなく、<br />目的に合わせて選んでください</p>
-      <div class="compare-box">
-        <table class="compare-table">
-          <thead>
-            <tr>
-              <th></th>
-              <th class="our">Lactive<br /><small style="font-size:10px;font-weight:300">整体師ピラティス</small></th>
-              <th class="other">一般的な<br /><small style="font-size:10px">ピラティス</small></th>
-              <th class="other">整体・<br /><small style="font-size:10px">マッサージ</small></th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td>痛みの原因を確認してから運動を組む</td><td class="yes">◎</td><td class="no">△</td><td class="yes">○</td></tr>
-            <tr><td>整体と運動を1か所で受けられる</td><td class="yes">◎</td><td class="no">✕</td><td class="no">△</td></tr>
-            <tr><td>体の動かし方を身につけ、自分で動けるようになる</td><td class="yes">◎</td><td class="yes">○</td><td class="no">△</td></tr>
-            <tr><td>マンツーマンで受けられる</td><td class="yes">◎</td><td class="no">△</td><td class="yes">◎</td></tr>
-            <tr><td>その場でのリラックス・気持ちよさ</td><td class="yes">○</td><td class="yes">○</td><td class="yes">◎</td></tr>
-            <tr><td>1回あたりの料金の手頃さ</td><td class="no">△</td><td class="yes">◎</td><td class="yes">○</td></tr>
-            <tr><td>仲間と一緒に楽しく続けられる</td><td class="no">△</td><td class="yes">◎</td><td class="no">✕</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- PROFILE -->
-<section id="profile">
-  <div class="container">
-    <div class="profile-inner">
-      <div class="profile-img-wrap reveal">
-        <img src="images/IMG_3717.jpg"
-             alt="インストラクター"
-             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
-        <div class="profile-img-fallback" style="display:none">👩‍⚕️</div>
-      </div>
-      <div class="profile-content reveal">
-        <p class="profile-tag">Instructor</p>
-        <h2>インストラクターより</h2>
-        <p>
-          自分自身もたくさんの痛みを経験してきたからこそ、本気で身体を変えるサポートをします。
-          「なぜ痛みが消えないのか」「どうしてぶり返してしまうのか」
-          その原因は、現代ならではの運動不足にあります。
-        </p>
-        <p>
-          整体もピラティスも良いところがあります。でも、そもそもの根本を理解していないと身体って変わらないんです。
-        </p>
-        <p>
-          一人ひとりの骨格・筋力・生活習慣を丁寧に分析し、その方だけのプログラムを設計します。
-          「ただ動かすだけ」でなく、<strong style="color:#fff">なぜその動きが大切なのか</strong>を納得しながら進めるセッションが、長期的な変化につながります。
-        </p>
-        <p>
-          月2回〜無理のないペースで継続できる設計にこだわっています。
-          忙しい毎日の中でも、確実に身体は変わります。
-        </p>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -1146,6 +1045,162 @@
             <p class="voice-stars">★★★★★</p>
           </div>
         </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MID CTA -->
+<section id="midcta">
+  <div class="container reveal">
+    <p class="midcta-lead">まずは、今の体を知ることから。</p>
+    <p class="midcta-sub">カウンセリングでお悩みをうかがい、あなたに合う進め方をご提案します。<br />入会の強制はありません。</p>
+    <div class="midcta-btns">
+      <a href="#cta" class="btn-primary">カウンセリング予約 →</a>
+      <a href="#" class="btn-line line-link" target="_blank" rel="noopener">LINEで気軽に相談</a>
+    </div>
+  </div>
+</section>
+
+<!-- PROFILE -->
+<section id="profile">
+  <div class="container">
+    <div class="profile-inner">
+      <div class="profile-img-wrap reveal">
+        <img src="images/IMG_3717.jpg"
+             alt="インストラクター"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+        <div class="profile-img-fallback" style="display:none">👩‍⚕️</div>
+      </div>
+      <div class="profile-content reveal">
+        <p class="profile-tag">Instructor</p>
+        <h2>インストラクターより</h2>
+        <p>
+          自分自身もたくさんの痛みを経験してきたからこそ、本気で身体を変えるサポートをします。
+          「なぜ痛みが消えないのか」「どうしてぶり返してしまうのか」
+          その原因は、現代ならではの運動不足にあります。
+        </p>
+        <p>
+          整体もピラティスも良いところがあります。でも、そもそもの根本を理解していないと身体って変わらないんです。
+        </p>
+        <p>
+          一人ひとりの骨格・筋力・生活習慣を丁寧に分析し、その方だけのプログラムを設計します。
+          「ただ動かすだけ」でなく、<strong style="color:#fff">なぜその動きが大切なのか</strong>を納得しながら進めるセッションが、長期的な変化につながります。
+        </p>
+        <p>
+          月2回〜無理のないペースで継続できる設計にこだわっています。
+          忙しい毎日の中でも、確実に身体は変わります。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu" class="section">
+  <div class="container">
+    <div class="text-center reveal">
+      <p class="section-label">Our Menu</p>
+      <h2 class="section-title">2つのプログラム</h2>
+      <p class="section-desc">あなたの目的・体調に合わせて最適なプランをご提案します。<br />組み合わせてのご利用も可能です。</p>
+    </div>
+    <div class="menu-cards">
+
+      <!-- マットピラティス -->
+      <div class="menu-card reveal">
+        <div class="menu-card-img menu-card-img-mat">
+          <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?fit=crop&w=700&h=440&q=80"
+               alt="マットピラティス"
+               onerror="this.parentElement.innerHTML='<div class=\'menu-card-img-fallback\'>🧘‍♀️</div>'" />
+          <div class="menu-img-overlay"></div>
+          <span class="menu-badge">初心者歓迎</span>
+        </div>
+        <div class="menu-card-body">
+          <h3>マットピラティス</h3>
+          <p class="menu-sub">Mat Pilates</p>
+          <p>道具を使わず、自分の体重で行う基本プログラム。インナーマッスルを目覚めさせ、姿勢改善・体幹強化の土台を作ります。ピラティス初心者の方にも最適。</p>
+          <div class="menu-features">
+            <span class="menu-feature">体幹強化</span>
+            <span class="menu-feature">姿勢改善</span>
+            <span class="menu-feature">初心者OK</span>
+          </div>
+          <p class="menu-time">⏱ 45分 / 1セッション</p>
+          <p class="menu-freq">月2回〜受講可能</p>
+          <div class="menu-price-block">
+            <div class="menu-price-row">
+              <span class="label">税別</span>
+              <span class="amount">¥7,000</span>
+              <span class="unit">/ 回</span>
+            </div>
+            <div class="menu-price-row">
+              <span class="label">税込</span>
+              <span class="amount-tax">¥7,700</span>
+              <span class="unit">/ 回</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 整体×ピラティス（真ん中・一番オススメ） -->
+      <div class="menu-card reveal">
+        <div class="menu-card-img menu-card-img-seitai">
+          <img src="https://images.unsplash.com/photo-1519824145371-296894a0daa9?fit=crop&w=700&h=440&q=80"
+               alt="整体×ピラティス"
+               onerror="this.parentElement.innerHTML='<div class=\'menu-card-img-fallback\'>💆‍♀️</div>'" />
+          <div class="menu-img-overlay"></div>
+          <span class="menu-badge">一番オススメ</span>
+        </div>
+        <div class="menu-card-body">
+          <h3>整体 × ピラティス</h3>
+          <p class="menu-sub">Osteopathic Pilates</p>
+          <p>マットピラティスと整体を組み合わせた施術×ボディメイクを実現。動かしにくい箇所や痛みがある部位は、まず整体で骨格・筋膜を調整してからピラティスへ移行します。「治す」と「鍛える」を同時に実現する、Lactiveだけのオリジナルプログラムです。</p>
+          <div class="menu-features">
+            <span class="menu-feature">骨格矯正</span>
+            <span class="menu-feature">筋膜リリース</span>
+            <span class="menu-feature">動作改善</span>
+            <span class="menu-feature">最大効果</span>
+          </div>
+          <p class="menu-time">⏱ 45分 / 1セッション</p>
+          <p class="menu-freq">月2回〜受講可能</p>
+          <div class="menu-price-block">
+            <div class="menu-price-row">
+              <span class="label">税別</span>
+              <span class="amount">¥14,000</span>
+              <span class="unit">/ 回</span>
+            </div>
+            <div class="menu-price-row">
+              <span class="label">税込</span>
+              <span class="amount-tax">¥15,400</span>
+              <span class="unit">/ 回</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <div class="reveal" style="margin-top:64px">
+      <h3 style="font-family:'Noto Serif JP',serif;font-weight:300;font-size:20px;text-align:center;margin-bottom:12px;color:var(--charcoal)">他のサービスと何が違うの？</h3>
+      <p style="text-align:center;font-size:13px;color:var(--gray);margin-bottom:28px;line-height:1.8">どれが良い・悪いではなく、<br />目的に合わせて選んでください</p>
+      <div class="compare-box">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th></th>
+              <th class="our">Lactive<br /><small style="font-size:10px;font-weight:300">整体師ピラティス</small></th>
+              <th class="other">一般的な<br /><small style="font-size:10px">ピラティス</small></th>
+              <th class="other">整体・<br /><small style="font-size:10px">マッサージ</small></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>痛みの原因を確認してから運動を組む</td><td class="yes">◎</td><td class="no">△</td><td class="yes">○</td></tr>
+            <tr><td>整体と運動を1か所で受けられる</td><td class="yes">◎</td><td class="no">✕</td><td class="no">△</td></tr>
+            <tr><td>体の動かし方を身につけ、自分で動けるようになる</td><td class="yes">◎</td><td class="yes">○</td><td class="no">△</td></tr>
+            <tr><td>マンツーマンで受けられる</td><td class="yes">◎</td><td class="no">△</td><td class="yes">◎</td></tr>
+            <tr><td>その場でのリラックス・気持ちよさ</td><td class="yes">○</td><td class="yes">○</td><td class="yes">◎</td></tr>
+            <tr><td>1回あたりの料金の手頃さ</td><td class="no">△</td><td class="yes">◎</td><td class="yes">○</td></tr>
+            <tr><td>仲間と一緒に楽しく続けられる</td><td class="no">△</td><td class="yes">◎</td><td class="no">✕</td></tr>
+          </tbody>
+        </table>
       </div>
     </div>
   </div>
@@ -1245,14 +1300,24 @@
         今のあなたに最適なアプローチをご提案します。<br />
         入会の強制は一切ありません。
       </p>
-      <a href="index.html" class="btn-white">
-        <span>カウンセリング・体験予約</span>
-        <span>→</span>
-      </a>
+      <div class="cta-btns">
+        <a href="index.html" class="btn-white">
+          <span>カウンセリング・体験予約</span>
+          <span>→</span>
+        </a>
+        <a href="#" class="btn-line btn-line-lg line-link" target="_blank" rel="noopener">LINEで相談する</a>
+      </div>
+      <p class="cta-line-note line-link-note">「まだ迷っている」「質問だけしたい」方は、LINEからお気軽にどうぞ。</p>
       <p class="cta-note">予約はオンラインで24時間受付 ・ 月2回〜OK</p>
     </div>
   </div>
 </section>
+
+<!-- STICKY BAR (mobile) -->
+<div class="sticky-bar" id="stickyBar">
+  <a href="#cta" class="sticky-main">カウンセリング予約</a>
+  <a href="#" class="sticky-line line-link" target="_blank" rel="noopener">LINE相談</a>
+</div>
 
 <!-- FOOTER -->
 <footer>
@@ -1296,6 +1361,21 @@
       ? '今の体なら、マットピラティスで動ける体づくりを始められます。気になる痛みがある場所は、体験のときにお伝えください。'
       : '今の体なら、マットピラティスで十分に変化を感じられます。正しい体の使い方を身につけて、動きやすい体をつくっていきましょう。';
   }));
+  // ピラティス公式LINEのURL（決まったらここに入れると、LINEボタンが表示されます）
+  const PILATES_LINE_URL = '';
+  document.querySelectorAll('.line-link, .line-link-note').forEach(el => {
+    if (PILATES_LINE_URL) { if (el.tagName === 'A') el.href = PILATES_LINE_URL; }
+    else el.style.display = 'none';
+  });
+  const stickyBar = document.getElementById('stickyBar');
+  const heroEl = document.getElementById('hero');
+  const ctaEl = document.getElementById('cta');
+  window.addEventListener('scroll', () => {
+    const pastHero = window.scrollY > heroEl.offsetHeight * 0.8;
+    const atCta = ctaEl.getBoundingClientRect().top < window.innerHeight;
+    stickyBar.classList.toggle('show', pastHero && !atCta);
+  });
+
   const nav = document.querySelector('nav');
   window.addEventListener('scroll', () => {
     nav.style.padding = window.scrollY > 60 ? '12px 40px' : '18px 40px';
